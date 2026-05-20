@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>آسف يا آيه 🌙</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --rose: #e8a0b4;
+    --deep-rose: #c96b8a;
+    --blush: #f5c6d5;
+    --cream: #fdf6f0;
+    --warm: #f0ddd5;
+    --mauve: #9b5a72;
+    --dark: #2a1a22;
+    --gold: #d4a553;
+    --soft-gold: #f0d9aa;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Tajawal', sans-serif;
+    background: var(--dark);
+    color: var(--cream);
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* Custom cursor */
+  .cursor {
+    width: 12px; height: 12px;
+    background: var(--rose);
+    border-radius: 50%;
+    position: fixed;
+    pointer-events: none;
+    z-index: 9999;
+    transition: transform 0.15s ease, opacity 0.3s;
+    transform: translate(-50%, -50%);
+  }
+  .cursor-trail {
+    width: 30px; height: 30px;
+    border: 1px solid var(--rose);
+    border-radius: 50%;
+    position: fixed;
+    pointer-events: none;
+    z-index: 9998;
+    transform: translate(-50%, -50%);
+    transition: left 0.08s, top 0.08s, opacity 0.3s;
+    opacity: 0.4;
+  }
+
+  /* Stars background */
+  .stars {
+    position: fixed; inset: 0;
+    z-index: 0;
+    overflow: hidden;
+  }
+  .star {
+    position: absolute;
+    background: white;
+    border-radius: 50%;
+    animation: twinkle var(--dur) ease-in-out infinite;
+  }
+  @keyframes twinkle {
+    0%, 100% { opacity: 0.1; transform: scale(1); }
+    50% { opacity: 0.9; transform: scale(1.4); }
+  }
+
+  /* Floating hearts */
+  .floating-hearts {
+    position: fixed; inset: 0; z-index: 1; pointer-events: none;
+  }
+  .fheart {
+    position: absolute;
+    font-size: var(--sz);
+    animation: floatUp var(--spd) linear infinite;
+    opacity: 0;
+    bottom: -50px;
+    left: var(--lft);
+  }
+  @keyframes floatUp {
+    0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+    10% { opacity: 0.7; }
+    90% { opacity: 0.3; }
+    100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+  }
+
+  /* HERO */
+  .hero {
+    position: relative; z-index: 10;
+    min-height: 100vh;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    text-align: center;
+    padding: 2rem;
+  }
+
+  .moon {
+    font-size: 5rem;
+    animation: moonGlow 3s ease-in-out infinite;
+    margin-bottom: 1.5rem;
+    filter: drop-shadow(0 0 30px #f9d67a88);
+  }
+  @keyframes moonGlow {
+    0%, 100% { transform: scale(1) rotate(-5deg); filter: drop-shadow(0 0 20px #f9d67a44); }
+    50% { transform: scale(1.08) rotate(5deg); filter: drop-shadow(0 0 50px #f9d67aaa); }
+  }
+
+  .hero-subtitle {
+    font-size: 1rem;
+    letter-spacing: 0.4em;
+    color: var(--rose);
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+    opacity: 0;
+    animation: fadeUp 1s 0.3s forwards;
+  }
+
+  .hero-title {
+    font-family: 'Amiri', serif;
+    font-size: clamp(3rem, 8vw, 6rem);
+    line-height: 1.1;
+    background: linear-gradient(135deg, var(--soft-gold), var(--rose), var(--blush));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    opacity: 0;
+    animation: fadeUp 1s 0.6s forwards;
+    margin-bottom: 0.5rem;
+  }
+
+  .hero-name {
+    font-family: 'Amiri', serif;
+    font-size: clamp(4rem, 12vw, 9rem);
+    color: var(--rose);
+    text-shadow: 0 0 60px var(--rose);
+    opacity: 0;
+    animation: fadeUp 1s 0.9s forwards, pulse 3s 2s ease-in-out infinite;
+    line-height: 1;
+    margin-bottom: 1.5rem;
+  }
+  @keyframes pulse {
+    0%, 100% { text-shadow: 0 0 40px var(--rose); }
+    50% { text-shadow: 0 0 100px var(--deep-rose), 0 0 40px var(--rose); }
+  }
+
+  .hero-miao {
+    font-size: 1.3rem;
+    color: var(--soft-gold);
+    opacity: 0;
+    animation: fadeUp 1s 1.2s forwards;
+    letter-spacing: 0.2em;
+    margin-bottom: 2.5rem;
+  }
+
+  .scroll-hint {
+    opacity: 0;
+    animation: fadeUp 1s 2s forwards;
+    color: var(--rose);
+    font-size: 0.85rem;
+    letter-spacing: 0.3em;
+  }
+  .scroll-arrow {
+    display: block;
+    margin: 0.5rem auto 0;
+    width: 1px; height: 50px;
+    background: linear-gradient(to bottom, var(--rose), transparent);
+    animation: arrowBounce 1.5s ease-in-out infinite;
+  }
+  @keyframes arrowBounce {
+    0%, 100% { transform: scaleY(1); opacity: 0.7; }
+    50% { transform: scaleY(1.3); opacity: 1; }
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* SECTIONS */
+  section {
+    position: relative; z-index: 10;
+    padding: 5rem 1.5rem;
+  }
+
+  .container {
+    max-width: 800px;
+    margin: 0 auto;
+  }
+
+  /* SECTION TITLE */
+  .section-label {
+    font-size: 0.8rem;
+    letter-spacing: 0.5em;
+    color: var(--rose);
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+    text-align: center;
+  }
+  .section-title {
+    font-family: 'Amiri', serif;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    text-align: center;
+    margin-bottom: 3rem;
+    color: var(--soft-gold);
+  }
+
+  /* SORRY CARD */
+  .sorry-card {
+    background: linear-gradient(135deg, rgba(232,160,180,0.08), rgba(201,107,138,0.04));
+    border: 1px solid rgba(232,160,180,0.2);
+    border-radius: 24px;
+    padding: 3rem 2.5rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    backdrop-filter: blur(10px);
+  }
+  .sorry-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 30% 20%, rgba(232,160,180,0.1), transparent 60%);
+    pointer-events: none;
+  }
+  .sorry-card p {
+    font-size: 1.2rem;
+    line-height: 2.2;
+    color: var(--warm);
+    font-weight: 300;
+  }
+  .sorry-card .highlight {
+    color: var(--rose);
+    font-weight: 600;
+    font-size: 1.3rem;
+  }
+  .sorry-card .meow-tag {
+    display: inline-block;
+    background: rgba(232,160,180,0.15);
+    border: 1px solid var(--rose);
+    border-radius: 50px;
+    padding: 0.3rem 1rem;
+    color: var(--rose);
+    font-size: 0.9rem;
+    margin-top: 1.5rem;
+    letter-spacing: 0.2em;
+    animation: tagPulse 2s ease-in-out infinite;
+  }
+  @keyframes tagPulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(232,160,180,0.3); }
+    50% { box-shadow: 0 0 0 8px rgba(232,160,180,0); }
+  }
+
+  /* POEM */
+  .poem-wrapper {
+    position: relative;
+  }
+  .poem-deco {
+    position: absolute;
+    font-family: 'Amiri', serif;
+    font-size: 15rem;
+    color: rgba(232,160,180,0.04);
+    top: -2rem;
+    right: -2rem;
+    pointer-events: none;
+    line-height: 1;
+  }
+  .poem-lines {
+    position: relative;
+    z-index: 2;
+  }
+  .poem-line {
+    font-family: 'Amiri', serif;
+    font-size: clamp(1.3rem, 3vw, 1.9rem);
+    line-height: 2.4;
+    text-align: center;
+    color: var(--cream);
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.8s, transform 0.8s;
+  }
+  .poem-line.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .poem-line:nth-child(odd) { color: var(--blush); }
+  .poem-line:nth-child(even) { color: var(--soft-gold); }
+  .poem-divider {
+    text-align: center;
+    color: var(--rose);
+    font-size: 1.5rem;
+    margin: 1rem 0;
+    opacity: 0;
+    transition: opacity 0.8s;
+  }
+  .poem-divider.visible { opacity: 1; }
+
+  /* PROMISES */
+  .promises-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.2rem;
+  }
+  .promise-card {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(232,160,180,0.15);
+    border-radius: 16px;
+    padding: 1.8rem 1.5rem;
+    text-align: center;
+    transition: transform 0.3s, border-color 0.3s, background 0.3s;
+    cursor: default;
+  }
+  .promise-card:hover {
+    transform: translateY(-6px);
+    border-color: var(--rose);
+    background: rgba(232,160,180,0.07);
+  }
+  .promise-icon {
+    font-size: 2.5rem;
+    display: block;
+    margin-bottom: 0.8rem;
+  }
+  .promise-text {
+    font-size: 1rem;
+    color: var(--warm);
+    line-height: 1.8;
+  }
+
+  /* INTERACTIVE HEART */
+  .heart-section {
+    text-align: center;
+    padding: 5rem 1.5rem;
+  }
+  .big-heart-btn {
+    font-size: 5rem;
+    background: none;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.2s;
+    filter: drop-shadow(0 0 20px var(--deep-rose));
+    animation: heartBeat 1.5s ease-in-out infinite;
+  }
+  @keyframes heartBeat {
+    0%, 100% { transform: scale(1); }
+    14% { transform: scale(1.15); }
+    28% { transform: scale(1); }
+    42% { transform: scale(1.08); }
+    70% { transform: scale(1); }
+  }
+  .big-heart-btn:hover { transform: scale(1.3) !important; animation: none; }
+  .big-heart-btn:active { transform: scale(0.9) !important; }
+  .heart-msg {
+    font-family: 'Amiri', serif;
+    font-size: 1.5rem;
+    color: var(--rose);
+    margin-top: 1.5rem;
+    min-height: 2.5rem;
+    transition: opacity 0.5s;
+  }
+  .heart-counter {
+    font-size: 0.9rem;
+    color: rgba(232,160,180,0.5);
+    margin-top: 0.5rem;
+    letter-spacing: 0.2em;
+  }
+
+  /* FINAL */
+  .final-section {
+    text-align: center;
+    padding: 5rem 1.5rem 8rem;
+  }
+  .final-card {
+    max-width: 600px;
+    margin: 0 auto;
+    background: linear-gradient(135deg, rgba(201,107,138,0.12), rgba(212,165,83,0.08));
+    border: 1px solid rgba(232,160,180,0.3);
+    border-radius: 32px;
+    padding: 4rem 3rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .final-card::after {
+    content: '';
+    position: absolute;
+    bottom: -2rem; right: -2rem;
+    width: 200px; height: 200px;
+    background: radial-gradient(circle, rgba(232,160,180,0.15), transparent 70%);
+    border-radius: 50%;
+  }
+  .final-emoji-row {
+    font-size: 2.5rem;
+    margin-bottom: 1.5rem;
+  }
+  .final-title {
+    font-family: 'Amiri', serif;
+    font-size: clamp(2rem, 5vw, 3rem);
+    color: var(--rose);
+    margin-bottom: 1rem;
+  }
+  .final-text {
+    font-size: 1.1rem;
+    color: var(--warm);
+    line-height: 2.2;
+    margin-bottom: 1.5rem;
+  }
+  .final-signature {
+    font-family: 'Amiri', serif;
+    font-size: 1.3rem;
+    color: var(--gold);
+    font-style: italic;
+  }
+
+  /* FIREWORKS */
+  .firework {
+    position: fixed;
+    pointer-events: none;
+    z-index: 999;
+    border-radius: 50%;
+    animation: explode 0.8s ease-out forwards;
+  }
+  @keyframes explode {
+    from { width: 0; height: 0; opacity: 1; }
+    to { width: 80px; height: 80px; opacity: 0; margin: -40px; }
+  }
+
+  /* DIVIDER */
+  .wave-divider {
+    text-align: center;
+    color: rgba(232,160,180,0.2);
+    font-size: 2rem;
+    letter-spacing: 0.5rem;
+    padding: 1rem 0;
+  }
+</style>
+</head>
+<body>
+
+<!-- Cursor -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-trail" id="cursorTrail"></div>
+
+<!-- Stars -->
+<div class="stars" id="stars"></div>
+
+<!-- Floating hearts -->
+<div class="floating-hearts" id="floatingHearts"></div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="moon">🌙</div>
+  <div class="hero-subtitle">رسالة من القلب</div>
+  <div class="hero-title">آسف يا</div>
+  <div class="hero-name">آيه 🌸</div>
+  <div class="hero-miao">ميو ميو يا ماما 🐱✨</div>
+  <div class="scroll-hint">
+    اسكروللي تحت
+    <span class="scroll-arrow"></span>
+  </div>
+</section>
+
+<div class="wave-divider">· · · ✦ · · ·</div>
+
+<!-- SORRY SECTION -->
+<section>
+  <div class="container">
+    <div class="section-label">من أعمق قلبي</div>
+    <div class="section-title">يا ماما آيه 💕</div>
+    <div class="sorry-card">
+      <p>
+        أنا عارف إنك نمتي وانتي <span class="highlight">زعلانه مني</span>،<br>
+        وده أصعب حاجة بالنسبالي في الدنيا كلها 💔<br><br>
+        مش قادر أنام وأنا مش عارف إيه اللي حاسه جوايا...<br>
+        بس اللي عارفه إن <span class="highlight">بحبك يا آيه</span> أكتر من أي كلمة أقدر أقولها 🌙<br><br>
+        آسف يا أجمل حاجة في حياتي،<br>
+        آسف لأي كلمة وجعتك،<br>
+        آسف لأي موقف خلاكي تحسي بأي حاجة غير الراحة والأمان 🌸
+      </p>
+      <div class="meow-tag">🐱 ميو ميو يا ماما • أنا بعتذرلك 🐱</div>
+    </div>
+  </div>
+</section>
+
+<div class="wave-divider">· · · ✦ · · ·</div>
+
+<!-- POEM SECTION -->
+<section>
+  <div class="container">
+    <div class="section-label">شعر من روحي ليكي</div>
+    <div class="section-title">أبيات كتبتهالك 🌹</div>
+    <div class="poem-wrapper">
+      <div class="poem-deco">"</div>
+      <div class="poem-lines" id="poemLines">
+        <div class="poem-line">يا آيه يا نور ليالي وصباحاتي</div>
+        <div class="poem-divider">∼</div>
+        <div class="poem-line">يا أغلى من كل الدنيا وسعاداتي</div>
+        <div class="poem-divider">∼</div>
+        <div class="poem-line">غلطت وعارف، والقلب بيقول آسف</div>
+        <div class="poem-divider">∼</div>
+        <div class="poem-line">مش تايبني غيرك، وده من حياتي</div>
+        <div class="poem-divider">∼</div>
+        <div class="poem-line">نومك وانتي زعلانه أصعب من أي عقاب</div>
+        <div class="poem-divider">∼</div>
+        <div class="poem-line">يا ريتك تصحي وتلاقيني قدامك بسماح</div>
+        <div class="poem-divider">∼</div>
+        <div class="poem-line">ميو ميو يا ماما، أنا قطتك الصغير</div>
+        <div class="poem-divider">∼</div>
+        <div class="poem-line">بحبك من غير حدود، وده من أول وجاي 💕</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="wave-divider">· · · ✦ · · ·</div>
+
+<!-- PROMISES -->
+<section>
+  <div class="container">
+    <div class="section-label">وعود من قلبي</div>
+    <div class="section-title">بوعدك يا ماما ✨</div>
+    <div class="promises-grid">
+      <div class="promise-card">
+        <span class="promise-icon">🌙</span>
+        <div class="promise-text">مش هخليكي تنامي زعلانه تاني أبداً</div>
+      </div>
+      <div class="promise-card">
+        <span class="promise-icon">🤗</span>
+        <div class="promise-text">هكون دايماً جنبك في أي وقت محتاجاني فيه</div>
+      </div>
+      <div class="promise-card">
+        <span class="promise-icon">💬</span>
+        <div class="promise-text">هتكلم فيكي بكل احترام وحنية دايماً</div>
+      </div>
+      <div class="promise-card">
+        <span class="promise-icon">🌸</span>
+        <div class="promise-text">هفضل أحبك وأدللك زي ما بتستاهلي</div>
+      </div>
+      <div class="promise-card">
+        <span class="promise-icon">😅</span>
+        <div class="promise-text">مش هتصرف من غير تفكير تاني</div>
+      </div>
+      <div class="promise-card">
+        <span class="promise-icon">🐱</span>
+        <div class="promise-text">هفضل قطتك الصغيرة اللي بتعمل ميو ميو دايماً</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="wave-divider">· · · ✦ · · ·</div>
+
+<!-- HEART SECTION -->
+<section class="heart-section">
+  <div class="section-label">اضغطي على القلب</div>
+  <div class="section-title">إحساسي ليكي 🫀</div>
+  <button class="big-heart-btn" id="heartBtn" onclick="pressHeart()">❤️</button>
+  <div class="heart-msg" id="heartMsg">اضغطي... وشوفي كام مرة بحبك 🌸</div>
+  <div class="heart-counter" id="heartCounter"></div>
+</section>
+
+<!-- FINAL -->
+<section class="final-section">
+  <div class="final-card">
+    <div class="final-emoji-row">🌙 🌸 💕 🐱 ✨</div>
+    <div class="final-title">يا آيه يا ماما</div>
+    <div class="final-text">
+      أنا مش كامل، وهغلط تاني،<br>
+      بس اللي هيفضل ثابت هو إني بحبك جداً جداً.<br><br>
+      لما تصحي، هلاقيكي، وهقولك بنفسي:<br>
+      <strong style="color: var(--rose);">"آسف يا أغلى حاجة عندي" 💕</strong>
+    </div>
+    <div class="final-signature">
+      — ميو ميو يا ماما 🐱🌙
+    </div>
+  </div>
+</section>
+
+<script>
+// Cursor
+const cursor = document.getElementById('cursor');
+const trail = document.getElementById('cursorTrail');
+document.addEventListener('mousemove', e => {
+  cursor.style.left = e.clientX + 'px';
+  cursor.style.top = e.clientY + 'px';
+  setTimeout(() => {
+    trail.style.left = e.clientX + 'px';
+    trail.style.top = e.clientY + 'px';
+  }, 80);
+});
+
+// Stars
+const starsEl = document.getElementById('stars');
+for (let i = 0; i < 200; i++) {
+  const s = document.createElement('div');
+  s.className = 'star';
+  const size = Math.random() * 2.5 + 0.5;
+  s.style.cssText = `
+    width:${size}px; height:${size}px;
+    top:${Math.random()*100}%; left:${Math.random()*100}%;
+    --dur:${2 + Math.random()*4}s;
+    animation-delay:${Math.random()*5}s;
+  `;
+  starsEl.appendChild(s);
+}
+
+// Floating hearts
+const heartsEl = document.getElementById('floatingHearts');
+const heartEmojis = ['❤️','💕','🌸','💗','💓','🐱'];
+function spawnHeart() {
+  const h = document.createElement('div');
+  h.className = 'fheart';
+  h.textContent = heartEmojis[Math.floor(Math.random()*heartEmojis.length)];
+  h.style.cssText = `--sz:${0.8+Math.random()*1.5}rem; --spd:${6+Math.random()*8}s; --lft:${Math.random()*100}%; animation-delay:${Math.random()*2}s;`;
+  heartsEl.appendChild(h);
+  setTimeout(() => h.remove(), 16000);
+}
+setInterval(spawnHeart, 600);
+
+// Scroll reveal for poem
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      const lines = e.target.querySelectorAll('.poem-line, .poem-divider');
+      lines.forEach((l, i) => {
+        setTimeout(() => l.classList.add('visible'), i * 180);
+      });
+    }
+  });
+}, { threshold: 0.1 });
+observer.observe(document.getElementById('poemLines'));
+
+// Heart press
+const heartMsgs = [
+  "بحبك يا آيه 💕",
+  "بحبك أوي يا ماما 🌸",
+  "ميو ميو ❤️ آسف يا حياتي",
+  "أنتِ أجمل حاجة في حياتي ✨",
+  "قلبي ليكي بالكامل 💗",
+  "سامحيني يا نجمتي 🌙",
+  "مش هغلط تاني أبداً 🙏",
+  "بحبك من كل ذرة فيا 💓",
+  "أنتِ دنيتي كلها 🌍",
+  "ميو ميو ميو ميو 🐱🐱",
+];
+let count = 0;
+function pressHeart() {
+  count++;
+  const btn = document.getElementById('heartBtn');
+  btn.style.animation = 'none';
+  btn.style.transform = 'scale(1.4)';
+  setTimeout(() => {
+    btn.style.transform = '';
+    btn.style.animation = 'heartBeat 1.5s ease-in-out infinite';
+  }, 200);
+
+  document.getElementById('heartMsg').textContent = heartMsgs[(count-1) % heartMsgs.length];
+  document.getElementById('heartCounter').textContent = `ضغطتِ ${count} مرة = بحبك ${count} مليون ضعف 🌸`;
+
+  // Firework
+  for (let i = 0; i < 6; i++) {
+    const fw = document.createElement('div');
+    fw.className = 'firework';
+    fw.style.cssText = `
+      left: ${30+Math.random()*40}vw;
+      top: ${20+Math.random()*40}vh;
+      background: radial-gradient(circle, ${['#e8a0b4','#f9d67a','#f5c6d5','#c96b8a'][Math.floor(Math.random()*4)]}, transparent);
+      animation-delay: ${i*0.1}s;
+    `;
+    document.body.appendChild(fw);
+    setTimeout(() => fw.remove(), 900);
+  }
+}
+</script>
+</body>
+</html>
